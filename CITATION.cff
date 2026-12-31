@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript and identify the commit used."
+type: software
+title: "AMIG — Integer domination of Cartesian products with forbidden bicliques"
+authors:
+  - name: "AMIG"
+version: "1.0.0"
+keywords:
+  - graph theory
+  - integer domination
+  - Lean

@@ -1,0 +1,462 @@
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{145B60}
+\hypersetup{colorlinks=true,urlcolor=ink,citecolor=ink,pdftitle={Integer domination of Cartesian products with forbidden bicliques}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}AMIG \quad / \quad Graph theory}\rhead{\small Manuscript \quad January 2027}\rfoot{\thepage}
+\newtheorem{lemma}{Lemma}\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ind}[1]{[\,#1\,]}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000
+\begin{document}
+{\LARGE\bfseries Integer domination of Cartesian products\\[4pt] with forbidden bicliques\par}
+\medskip
+{\large\color{ink}Exact formulas and the order of the uniform threshold\par}
+\medskip
+\textbf{Abstract.} Fix $2\le r\le s$ and $k\ge2$. Among pairs of $n$-vertex graphs containing no $K_{r,s}$, we determine the minimum integer $k$-domination number of the Cartesian product for all sufficiently large $n$. The leading term is $k(n-r+1)$. For $r\ge3$ the correction is zero or one. For $r=2$ it can reach $\lceil k/2\rceil$. In every case the correction has eventual period dividing $2(r-1)$. For unequal orders we determine the minimum for all fixed parameters. For fixed $3\le r\le s$, the least onset uniform over all larger second orders has order $\Theta_{r,s}(k^2)$ as $k$ grows. The obstruction already occurs for orders differing by two. For $r=2$ we give a linear sufficient onset. The proof combines a weighted row and column count with regular graph constructions and switches that preserve local coverage.
+
+\sect{Statement}
+The product bounds of Bre\v{s}ar, Henning and Klav\v{z}ar \cite{bhk} and Choudhary, Margulies and Hicks \cite{cmh} relate domination in a product to invariants of its factors. Kurz \cite{kurz} reports a related product bound and a Lean formalization. We instead prescribe the two orders and a forbidden subgraph, and optimize over both factors. The main difficulty is that a few vertices can have almost full degree even when the edge density is small.
+
+All graphs are finite, simple and undirected. A forbidden subgraph need not be induced. In $G\square H$ adjacency changes one coordinate along an edge and fixes the other. Write $\gamma_{\{k\}}(J)$ for the least sum of a function $f:V(J)\to\{0,\dots,k\}$ satisfying $\sum_{u\in N_J[v]}f(u)\ge k$ for every vertex $v$. A single vertex may supply several units. Throughout, $2\le r\le s$ and $k\ge2$ are integers. Both factors are $K_{r,s}$-free. Let $M$ be the minimum of $\gamma_{\{k\}}(G\square H)$ over the pairs in the abstract.
+
+\begin{theorem}
+Put $d=r-1$, $N=n-d$, $c=s-r$ and $D=s-1$. For fixed $r,s,k$ and all sufficiently large $n$, we have $M=kN+\delta$ with $\delta$ given below. Brackets denote indicators.
+\end{theorem}
+\begin{center}
+\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lll}
+\toprule
+Parameters & Additional condition & $\delta$\\ \midrule
+$r=s=2$ & $n$ odd & $k\bmod 2$\\
+ & $n$ even & $\lceil k/2\rceil$\\
+$r=2<s$ & all $k$ & $0$\\ \midrule
+$3\le r=s$ & $k$ odd & $1$\\
+ & $k=2t$ & $\ind{P\nmid N}$\\
+$3\le r<s$ & $k$ even & $0$\\
+$3\le r<s,\ k=2t+1$ & $ct<d$ & $1$\\
+ & $ct=d$ & $\ind{2c\nmid (t+1)N\ \mathrm{or}\ c\nmid N}$\\
+ & $ct>d,\ D=L$ & $DN\bmod 2$\\
+ & $ct>d,\ D>L$ & $0$\\ \bottomrule
+\end{tabular}
+\end{center}
+Here $P=2d/(g\gcd(2,g))$ with $g=\gcd(d,t)$ in the even balanced case, and $L=\lceil d(t+1)/t\rceil$ in the odd unbalanced case. In the critical row $c\mid d$, so every displayed period divides $2d$.
+
+\textbf{Example.} For sufficiently large $n$ and $r=s=3$, demand $6$ gives $6(n-2)$ precisely when $n\equiv2\pmod4$, and one more otherwise. Demand $8$ gives $8(n-2)$ for every sufficiently large $n$.
+
+\newpage
+\textbf{Unequal orders.} Write $M(n,m)$ for the corresponding minimum when the orders are $n$ and $m$. For $m>n$, set $\Delta=m-n$, $B=k(n-d)+\Delta$, $F=m-d$ and $p=k-1$. For $d\ge2$ the results of Sections 9--10 can be read as a single formula
+\[
+ M(n,m)=\min\{kn,B+\epsilon\},\qquad
+ \epsilon=\begin{cases}
+ 0 & D>dp,\\
+ 0 & D=dp,\ p\ge2,\ d\mid F,\ 2d\mid pF,\\
+ 1 & \text{otherwise}.
+ \end{cases}
+\]
+In the case $p=1$, $\epsilon$ matters only for $0<\Delta<2d$. When $D=dp$, the two required divisibilities then conflict. Sections 11--12 give the separate formulas for $d=1$.
+
+\textbf{When the formulas start.} For $r\ge3$ the smallest simultaneous onset over $m\ge n$ grows as $\Theta_{r,s}(k^2)$. The proof uses two different counts. Removing a bounded number of high-degree lines forces the minimum row and column weights to sum to $k$ already at a linear scale. The quadratic scale enters when an almost optimal matrix must supply enough distinct neighbors. Section 15 detects this obstruction with just two more columns than rows.
+
+\sect{Concentration on minimum lines}
+Let the orders be $n\le m$. Write $f_{ij}=f(i,j)$, $W=\sum f_{ij}$, and let $a,b$ be the minimum row and column sums. Denote the sets of minimizers by $A,B_{\min}$. If $W<kn$, both minima are positive, since a zero row forces every column to have weight at least $k$, and conversely. At the intersection of two minimum lines, $a+b\ge k$.
+Set
+\[
+ h=16r,\qquad
+ L(k)=\max\left\{16hk,\ 2s\binom hr,\ 16s\binom{2r}r,\ 16sk\right\}.
+\]
+\begin{lemma}
+For $m\ge n\ge L(k)$, every feasible matrix of weight $W<kn$ satisfies
+\[
+ a+b=k,\qquad n-|A|+m-|B_{\min}|\le 6hk,
+\]
+where $A,B_{\min}$ are the sets of minimum rows and columns. In particular both sets have size at least $n/2$.
+\end{lemma}
+\begin{proof}
+In a factor of order $l$, mark the vertices of degree greater than $l/8$. If $h$ vertices were marked, their total degree would exceed $2rl$. On the other hand, counting their incidences at every vertex with $j\le r-1+\binom jr$ bounds this sum by $(r-1)l+(s-1)\binom hr$, a contradiction. Write $I,J$ for the unmarked vertices in the two factors.
+
+Let $Z$ denote the mass on $I\times J$. Count coverage only there. Each unit inside the rectangle is counted at most $1+n/8+m/8\le m/2$ times. Each unit outside can contribute along at most one coordinate, hence at most $m$ times. It follows that
+\[
+ k(n-h)(m-h)\le mW-mZ/2,\qquad Z\le4kh.
+\]
+The sum of row weights over $I$ plus column weights over $J$ counts only the rectangle twice. With $R_i,C_j$ denoting the row and column sums, we get
+\[
+ a(n-h)+b(m-h)\le\sum_{i\in I}R_i+\sum_{j\in J}C_j\le W+Z<kn+4kh.
+\]
+The minimum intersection gives $a+b\ge k$. If $a+b\ge k+1$, then $(k+1)(n-h)<kn+4kh$, impossible. Thus $a+b=k$.
+The excesses of unmarked lines over their respective minima sum to at most $4kh+ah+bh=5kh$. Each nonminimum unmarked line costs at least one by integrality, and fewer than $2h\le kh$ lines were marked. This proves the claim.
+\end{proof}
+
+For the equal-order argument put $m=n$ and write $B=B_{\min}$. The same reasoning below applies on a rectangle, with the number of peripheral columns changed to $m-d$.
+For fixed parameters, Lemma 1 gives $|A|=n-o(n)$, and transposition gives $|B|=n-o(n)$.
+
+Every cell in $A\times B$ has value zero, since a positive value would be counted twice in the sum $a+b$. All weight in a minimum row lies in columns adjacent to all of $B$. The analogous assertion holds for minimum columns.
+
+\begin{lemma}
+For a set $S$ of size tending to infinity in a $K_{r,s}$-free graph, put $p_v=|N(v)\cap S|/|S|$ for $v\notin S$. Then eventually
+\[
+ \sum_{v\notin S}(2p_v-1)_+\le d.
+\]
+Equality requires exactly $d$ vertices with $p_v=1$, and all other proportions are at most $(s-1)/|S|$.
+\end{lemma}
+\begin{proof}
+Let $T=\{v:p_v>1/2\}$ and $m=|T|$. For any $U\subseteq T$, counting $r$-tuples at each vertex of $S$ and using $j\le d+\binom jr$ gives
+\[
+ \sum_{v\in U}p_v\le d+(s-1)\binom{|U|}r/|S|.
+\]
+Taking $|U|=2d+1$ rules out $m\ge2d+1$ for large $|S|$. For $d<m\le2d$, the desired sum is at most $2d-m+o(1)<d$. For $m\le d$ the result follows termwise. In case of equality, adjoining any other vertex to the $d$ full neighbors gives the last bound.
+\end{proof}
+
+
+\sect{Equality and the peripheral matrices}
+Put $C=V(G)\setminus A$, $E=V(H)\setminus B$, and define
+\[
+ \beta_i=|N_G(i)\cap A|/|A|,\qquad
+ \alpha_j=|N_H(j)\cap B|/|B| \quad(i\in C,\ j\in E).
+\]
+At a cell $(i,h)$ with $h\in B$, the entire column supplies at most $b$. Thus the open horizontal neighborhood must supply at least $a$. Averaging over $h\in B$ and then transposing gives
+\[
+ \sum_{j\in E}\alpha_j f_{ij}\ge a,\qquad
+ \sum_{i\in C}\beta_i f_{ij}\ge b .
+\]
+Set $\lambda(x)=\min(1,2-2x)$. For $0\le x,y\le1$,
+\[
+ x\lambda(y)+y\lambda(x)\le1.
+\]
+For $x,y\le1/2$ this follows from $x+y\le1$. For $y\le1/2\le x$ it follows from $x+2y(1-x)\le1$, and when both are at least $1/2$ the left side equals $1-(2x-1)(2y-1)$. Multiplying the two average constraints by $\lambda(\beta_i)$ and $\lambda(\alpha_j)$ respectively gives, by Lemma 2,
+\[
+ \sum_{C\times E} f_{ij}\ge a(|C|-d)+b(|E|-d).
+\]
+Adding $a|A|+b|B|$ proves $W\ge kN$.
+
+\textbf{Structure at equality.} Both applications of Lemma 2 are tight, giving sets $Y\subseteq C$, $X\subseteq E$ of $d$ full neighbors each. All other proportions are strictly below $1/2$. The scalar inequality is strict on $Y\times X$ and on $(C\setminus Y)\times(E\setminus X)$, so both rectangles have zero mass. A row in $C\setminus Y$ could then have mass only in $X$, since columns in $B$ use only $Y$. Its averaged constraint has positive multiplier and is tight, giving row sum $a$, a contradiction. Thus $C=Y$ and similarly $E=X$.
+
+Let $U$ be the $N\times d$ matrix of weights on $A\times X$, and $V$ the transpose of the weights on $Y\times B$. Let $R,S$ denote the adjacency matrices on $A,B$. A peripheral vertex has at most $D$ peripheral neighbors, by adjoining the $d$ centers. Writing $J$ for an all-ones matrix of the required shape, we obtain
+\[
+ U\one=a\one,\quad V\one=b\one,\quad RU\ge bJ,\quad SV\ge aJ. \tag{1}
+\]
+Indeed, a cell in $A\times X$ receives at most $a$ from its own row. In particular $Da\ge db$ and $Db\ge da$.
+
+\textbf{Converse for constructions.} Join each peripheral graph to a clique of $d$ centers. If each periphery is $C_4$-free of maximum degree at most $D$, the joins avoid $K_{r,s}$. Both sides of a forbidden biclique would use peripheral vertices, at least $s+1$ in total. Two on each side give a four-cycle, and one on a side forces degree at least $s$. With these joins, (1) suffices for domination when every column of $U,V$ has sum at least $k$. Peripheral cells receive $a+b$, mixed cells use (1), and center cells use the column sums.
+
+\sect{Switches and the one-unit upper bound}
+For neighborhood color counts, the corresponding operation is a color $2$-switch \cite{switch}. Here we track directed incidences by class and choose a distant edge to decrease the number of four-cycles.
+\begin{lemma}
+In a simple graph of bounded maximum degree $q$, partition the edges into classes, each of size greater than $2q(1+q+q^2+q^3)$. Orient each edge. One can remove all four-cycles while preserving, at every vertex, the numbers of incoming and outgoing edges of each class.
+\end{lemma}
+\begin{proof}
+For an edge $uv$ on a four-cycle, oriented from $u$ to $v$, choose an edge $u'v'$ of the same class with both endpoints at distance at least four from $\{u,v\}$. The excluded edges number at most the stated bound. Replace these two edges by $uv',u'v$ with the indicated orientations. A four-cycle using just one new edge would give an old path of length three between the endpoint sets. One using both would require the deleted pair or two old cross edges. Neither is possible. The graph remains simple, and the number of four-cycles strictly decreases.
+\end{proof}
+
+We use three consequences for a fixed number $h$ of vertex groups whose sizes tend to infinity. Apply Lemma 3 with classes given by unordered pairs of groups, including within-group edges. Orient all edges between distinct groups from the lower numbered group to the higher numbered group, and orient internal edges arbitrarily. This preserves every vertex's neighbor count in each group.
+
+\textbf{Equal groups.} For group size $m$, prescribe exactly $p$ neighbors in each group, where $p$ is fixed and $mp$ is even. Use shifts $1,\ldots,\lfloor p/2\rfloor$ in both directions within a cyclic group of order $m$, adding the antipodal matching if $p$ is odd. Between groups use $p$ disjoint cyclic matchings.
+
+\textbf{Nearly equal groups.} For sizes differing by at most one, prescribe at least one neighbor in each group with total degree at most $h+1$. Within each group use a matching, replacing three vertices by a path on three vertices for odd sizes. Match equal groups bijectively. For unequal groups, match the smaller into the larger and join the leftover vertex to one smaller vertex. Distribute extra incidences at distinct vertices in each group, avoiding any path midpoint.
+
+\textbf{Higher minimum.} For nearly equal groups one can instead prescribe at least $p$ neighbors in each group with bounded total degree. Use cyclic shifts within groups to degree $2\lceil p/2\rceil$. Between unequal groups match equal-sized cores by $p$ disjoint shifts and join the extra vertex to $p$ distinct vertices opposite. All classes in these constructions grow without bound.
+
+\textbf{A universal upper bound for $d\ge2$.} Use $d-1$ centers in $G$ and $d$ in $H$. On $N+1$ peripheral vertices in $G$ use $d$ groups with minimum $k-1$ per group. In $H$ use $d-1$ nearly equal groups on $N$ vertices with minimum one and degree at most $d$. Join each center clique to its periphery. In $G$ a forbidden biclique would use at least two peripheral vertices on each side. In $H$ apply Section 3. Each peripheral row places one unit at its group's center column, and each peripheral column places $k-1$ at its group's center row. Mixed cells receive at least $1+(k-1)$ or $2(k-1)$, and center cells receive enough by group size. Thus $M\le kN+1$.
+
+
+\sect{Balanced factors and even demand}
+When each peripheral row carries a single unit, the equality structure below gives a coupon coloring of a regular graph. The matching structure and the resulting divisibility by $2d$ appear in \cite[Section 1.2]{coupon}. More generally, for a regular graph with $h$ balanced colors, the divisibilities $h\mid N$ and $h^2\mid |E|$ from \cite{balance} yield $h\mid N$ and $2\mid g(N/h)$ when the degree is $gh$. We derive the obstruction directly for integer matrices, before choosing any coloring.
+Suppose $r=s$ and $d\ge2$. At equality $D=d$, so (1) forces $a=b$. Odd $k$ therefore gives defect one by Section 4. For $k=2t$ equality forces $R$ to be $d$-regular and $RU=tJ$, by taking row sums. Each column $x$ of $U$ sums to $tN/d$. The handshake lemma and the evenness of $x^\top Rx$ give
+\[
+ d\mid tN,\qquad 2\mid dN,\qquad 2d\mid t^2N. \tag{2}
+\]
+Write $d=gh,t=gu$ with $g=\gcd(d,t)$. The first condition gives $N=hm$. The others say $gh^2m$ and $gu^2m$ are even. Since $h,u$ are coprime, this is equivalent to $gm$ even, hence (2) is equivalent to $P\mid N$.
+
+Conversely, use $h$ equal groups of size $m$ with exactly $g$ neighbors in each group. Partition the $d$ center labels into $h$ blocks of $g$ labels. A vertex assigns $u$ units to each label of its own block. This realizes $RU=tJ$ and works in both factors. Section 3 now proves the balanced formula.
+
+If $s>r$ and $k=2t$, use $d$ nearly equal groups in both factors with degree at most $d+1\le D$. Each vertex assigns $t$ units to its own label. This gives equality for every sufficiently large order.
+
+\sect{Odd demand with unequal parameters}
+Suppose $d\ge2$, $c>0$ and $k=2t+1$. By transposition take $a\le t$, $b\ge t+1$. At equality (1) requires
+\[
+ \deg_R(v)\ge\left\lceil db/a\right\rceil\ge L.
+\]
+Thus $ct<d$ precludes equality. If $D=L$, regularity forces $DN$ even. For all constructions in this section take $a=t,b=t+1$. The second factor uses $d$ nearly equal groups of degree at most $d+1$ as above, assigning $t+1$ to its own label. We need only construct the first factor.
+
+\textbf{Critical case $ct=d$.} Here $D=c(t+1)$ and equality forces $a=t$ since $Da\ge db$. Hence $R$ is $D$-regular and $RU=(t+1)J$. Each column $x$ sums to $N/c$, and $x^\top Rx=(t+1)N/c$ is even. Conversely, if $m=N/c$ is integral and $(t+1)m$ even, use $c$ groups of size $m$ with exactly $t+1$ neighbors per group. Split the $d$ labels into $c$ blocks of size $t$. Assign one unit to each label of the vertex's block. Then $RU=(t+1)J$ as required.
+
+\textbf{Strict case $ct>d$.} Here $Dt>d(t+1)$. The next section supplies the construction whenever $D>L$ or $DN$ is even. This leaves only the forbidden parity when $D=L$, already excluded above.
+
+
+\sect{A circular construction under strict slack}
+\begin{lemma}
+Fix positive integers $q,d,t$ with $qt>d(t+1)$. For all sufficiently large $N$ with $qN$ even, there is a $C_4$-free $q$-regular graph with adjacency matrix $R$ and an $N\times d$ nonnegative integer matrix $U$ with row sums $t$ and $RU\ge(t+1)J$.
+\end{lemma}
+\begin{proof}
+Give vertex $v\in\mathbb Z/N\mathbb Z$ phase $v/N$ on the unit circle. Its $t$ marks have phases
+\[
+ v/N+\ell/(qt),\qquad 0\le\ell<t .
+\]
+The entries in its row of $U$ count marks in the $d$ equal half-open arcs starting at $j/d$. Ideal neighbor offsets $(j+1/2)/q$, $0\le j<q$, yield a rotated grid of $qt$ marks. Set $\eta=(1/d-(t+1)/(qt))/4>0$. Trimming $\eta$ at both ends of each arc leaves length strictly greater than $(t+1)/(qt)$, so at least $t+1$ grid points remain inside each trimmed arc. Any perturbation of all neighbor phases by less than $\eta$ preserves the required counts.
+
+Pair opposite offsets. For each representative $\xi<1/2$ use the undirected edges from $v$ to $v+\operatorname{round}(N\xi)$, oriented forward. If $q$ is odd add the antipodal matching, oriented from the first half of the circle. For large $N$ this is simple and $q$-regular. The rounding error in phase is at most $1/(2N)$.
+
+Partition the circle into a fixed even number of equal arcs of length below $\eta/2$. Classify edges by offset representative and the original arc of their tail. Each nonempty class grows linearly in $N$. Apply Lemma 3. The tails of a class stay in the original arc and its heads stay in the corresponding translated arc. Thus even after all switches, each forward and reverse incidence differs from its ideal offset by at most the arc length plus $1/(2N)$. Every vertex retains one incidence for each ideal offset. This proves the assertion.
+\end{proof}
+
+Use $q=D$ if $DN$ is even. Otherwise $D,N$ are odd and we may assume $D>L$. If $(D-1)t>d(t+1)$, use $q=D-1$. In the remaining case $d=ht$ and $D-1=h(t+1)$ for an integer $h$. Build a fixed graph on $h$ groups of large even size $m$ as in the critical construction with $h$ in place of $c$. Add one vertex adjacent to $t+1$ vertices in each group, all chosen pairwise at distance at least three. This is possible by greedy selection since degrees are bounded and $m$ may be chosen arbitrarily large. No four-cycle is created. Old degrees rise by at most one and the new degree is $D-1$. Give the new vertex any row of sum $t$. It receives $t+1$ units of each label, and old coverage cannot decrease. The block has odd order $hm+1$. Use Lemma 4 with $q=D$ on the remaining even order and take the disjoint union of the peripheries. In all cases every label has unbounded total weight as $N$ grows, by summing the coverage inequality down its column and using the degree bound.
+
+
+\sect{The exceptional case of one center}
+Let $r=2$, so $N=n-1$. Use $a_0=\lfloor k/2\rfloor$, $b_0=\lceil k/2\rceil$. For $s\ge3$, join a center to a cycle of length $N\ge5$ in both factors. The forbidden-subgraph argument of Section 3 applies. Put $a_0$ at the center column of each peripheral row and $b_0$ at the center row of each peripheral column, with zero elsewhere. Mixed cells receive at least $3a_0\ge k$, and the center cell receives $kN$. This attains the lower bound.
+
+Suppose $s=2$. When $n$ is odd, replace each cycle by a perfect matching and put $b_0-a_0$ at the center cell. Mixed cells receive at least $2a_0+b_0-a_0=k$. Section 5's necessity argument for $a=b$ at equality also holds for $d=1$, proving the odd-order formula.
+
+When $n$ is even, take two stars with the same row and column assignments and put $b_0$ at the center cell. This gives $W=kN+b_0$. To prove optimality, suppose $W<kN+b_0$. We have $W<kn$, so Section 2 applies. Transpose if needed to obtain $a\le b$, hence $b\ge b_0$.
+
+The minimum rows use a single column $x$, since two common neighbors of the large set $B$ would form a four-cycle. Likewise minimum columns use a single row $y$. These assignments consume $a|A|+b|B|=kn-o(n)$ units. For $i\ne y$ all entries in columns of $B$ are zero in that row. At each of those cells the horizontal contribution must be at least $a$, or at least $k$ if $i$ is not adjacent to $y$. Every column other than $x$ is adjacent to at most one member of $B$. A shortfall of even one unit at $(i,x)$ from the required level would therefore cost at least $|B|$ additional units outside the minimum rows and columns, impossible for large $n$. Hence $f_{ix}\ge a$, with $f_{ix}\ge k$ for a nonneighbor of $y$. Similarly $f_{yj}\ge b$ for $j\ne x$.
+
+The excess $W-kN<b$ rules out a nonneighbor of $y$ because $k-a=b$. Thus $y$ is universal. Its neighborhood induces a graph of maximum degree one, since a path of length two there would complete a four-cycle with $y$. Its odd order forces an isolated vertex $i_0$. At $(i_0,x)$ the only vertical contribution outside the row is $f_{yx}$. Hence
+\[
+ W-kN\ \ge\ r_{i_0}-a+f_{yx}\ \ge\ k-a=b,
+\]
+a contradiction. This completes the proof of Theorem 1. \hfill$\square$
+
+\medskip
+\sect{Unequal orders and a uniform cutoff}
+Let $M(n,m)$ denote the same minimum for orders $n\le m$, and put
+$\Delta=m-n$, $B=k(n-d)+\Delta$. The parameters $r,s,k$ remain fixed.
+\begin{theorem}
+Uniformly for all $m\ge n$ once $n$ is sufficiently large,
+\[
+ \min(kn,B)\le M(n,m)\le kn.
+\]
+In particular $M(n,m)=kn$ if $\Delta\ge kd$.
+If $d\ge2$, the upper bound is $\min(kn,B+1)$.
+For every $d\ge1$ and $D>d(k-1)$ one has $M(n,m)=\min(kn,B)$.
+\end{theorem}
+\begin{proof}
+
+Take an edgeless first factor and a star as the second. Placing $k$ at its center in every row costs $kn$. For the lower bound take $W<kn$ and apply Lemma 1 with the given $n,m$. Use $B_{\min}$ for the minimum columns to distinguish them from the scalar $B$.
+The zero rectangle and the two weighted inequalities in Section 3 apply unchanged. Adding the weights now gives
+\[
+ W\ge a(n-d)+b(m-d)=k(n-d)+b\Delta\ge B.
+\]
+For $d\ge2$ use the one-unit construction of Section 4 with the factors interchanged. The first has $d$ centers and $n-d$ peripheral rows of weight $k-1$, the second $d-1$ centers and $m-d+1$ peripheral columns of weight one. This costs $B+1$.
+
+Finally suppose $D>d(k-1)$. Use $d$ centers in both factors. In the first periphery use $d$ nearly equal groups with at least one neighbor per group and degree at most $d+1$. Assign $k-1$ to the label of each vertex's group. In the second periphery we need at least $k-1$ neighbors per group.
+Partition the $m-d$ vertices into $d$ nearly equal groups. Put $p=k-1$. Within each group of size $l$ make a $p$-regular graph if $lp$ is even. Otherwise $l,p$ are odd. Take the cyclic graph with shifts $1,\ldots,(p-1)/2$ and add a matching covering all but one vertex along the Hamilton cycle of shift $(l-1)/2$. Join the uncovered vertex to a nonneighbor, creating one degree $p+1$. Between equal groups use $p$ disjoint matchings. Between unequal groups match equal cores by $p$ shifts and connect the remaining vertex to $p$ distinct opposite vertices. Choose all extra incidences in each smaller group disjointly, avoiding any internal degree surplus. The total degree is at most $dp+1\le D$. Apply the consistently oriented switches of Section 4. Give each vertex one unit at its own group label. Each label receives at least $p$ units from neighbors. Thus (1) holds with $a=k-1,b=1$ and the rectangular versions of the same matrices. All label sums grow, so the join argument applies and the cost is $B$.
+\end{proof}
+
+\textbf{Sharpness.} For $D>d(k-1)$ and $\Delta=kd-1$ this gives $kn-1$, so the uniform cutoff cannot be lowered across all $s$. For $d\ge2$, $0<\Delta<kd$ and $D<d(k-1)$, equality at $B$ forces $b=1$ and $a=k-1$. The equality argument in Section 3 then requires $Db\ge da$, impossible. Hence the exact value is $B+1$ in this range.
+
+
+\sect{The critical degree in the unequal-order problem}
+Suppose $0<\Delta<kd$, $d\ge2$, and $D=d(k-1)$. Write $p=k-1$, $F=m-d$. For $p\ge2$,
+\[
+ M(n,m)=B+\ind{d\nmid F\ \mathrm{or}\ 2d\nmid pF}.
+\]
+Indeed, equality at $B$ forces $b=1,a=p$. The second peripheral matrix has row sums one, and $SV\ge pJ$ forces equality throughout because each degree is at most $dp$. Thus every vertex has $p$ neighbors of each of $d$ colors. Counting incidences gives $F/d$ vertices per color, and the induced $p$-regular graph in each color forces $pF/d$ even. Conversely the equal-group construction realizes these counts under exactly these conditions. For the first periphery use $d$ nearly equal groups with one or more neighbors per group, assigning $p$ to the group's label. Its degree bound $d+1$ suffices for $p\ge2$. For $p=1$ this argument needs a separate adjustment as follows.
+
+\textbf{Case $p=1$.} Both peripheral graphs must have exactly one neighbor per color. Consequently the formula above for $p=1$ uses the indicator
+$\ind{2d\nmid F\ \mathrm{or}\ 2d\nmid(n-d)}$.
+Necessity follows from the same color argument in both factors, and sufficiency from equal groups with one neighbor per group. In fact since $0<\Delta<2d$, simultaneous divisibility is impossible, so the value is always $B+1$ here.
+
+\sect{Unequal orders with no four-cycles}
+For $m>n$ the minimum is $kn$ except when $m=n+1$ and $n$ is even, in which case it is $k(n-1)+\lceil2k/3\rceil$. Assume $W<kn$. Section 9 gives $W\ge a(n-1)+b(m-1)$, hence $\Delta<k$ and
+\[
+ e=W-a(n-1)-b(m-1)<k-b\Delta\le a.
+\]
+As in Section 8 the minimum rows use column $x$ and the minimum columns use row $y$. The same shortfall argument applies since $m=n+O(1)$ and the mass outside their assignments is $o(n)$. Thus $f_{ix}\ge a$ for $i\ne y$ and $f_{yj}\ge b$ for $j\ne x$. A nonneighbor of $x$ costs at least $a$ extra, so $x$ is universal. The other $m-1$ vertices induce maximum degree one. 
+For any peripheral column $j$, the cell $(y,j)$ sees at most two baseline assignments of size $b$, one on its own column and at most one more in the peripheral matching. All other contributions there are charged to excess. Thus $2b+e\ge k$, so $k-2b\le e<k-b\Delta$ forces $\Delta<2$. Hence $\Delta=1$. If $m-1$ is odd, an isolated peripheral vertex forces $e\ge k-b=a$, impossible. Otherwise $n-1$ is odd. If $a\le b$, then $e<a\le b$ forces $y$ universal, and an isolated peripheral row forces $e\ge b$. If $a>b$, the next argument treats a possible nonneighbor of $y$.
+
+For $a>b$ a nonneighbor of $y$ costs $b$ extra. At a peripheral column $j$ and cell $(y,j)$, the total is at most $2b$ plus all excess except the extra weights in column $x$ outside row $y$. Thus a nonneighbor would force $e\ge b+k-2b=a$. Again $y$ is universal. An isolated peripheral row then forces $e\ge b$, completing the lower bound together with $e\ge k-2b$. In fact the construction with two universal centers, a matching on the second periphery and a near-perfect matching on the first, with center weight $\max(b,k-2b)$, attains the joint bound for $a>b$. Therefore the exact expression when $\Delta=1$ and $n$ is even is
+\[
+ \min_{1\le b\le k-1}\{k(n-1)+b+\max(b,k-2b)\}.
+\]
+The stated lower bounds give this expression for all possible $b$, and the construction works for $b\le k/2$, which includes a minimizer. The minimum correction is $\lceil 2k/3\rceil$, since the correction is $\max(2b,k-b)$, attained at $b=\lfloor(k+1)/3\rfloor$.
+
+\sect{Unequal orders with one center and larger common neighborhoods}
+Let $m>n$, $F=m-1$, $q=D-(DF\bmod 2)$, $h=q+1$. Then
+\[
+ M(n,m)=k(n-1)+
+ \min\left\{k,\ \min_{1\le b\le\lceil k/h\rceil}
+ [b\Delta+\max(0,k-hb)]\right\}.
+\]
+Indeed assume $W<kn$. As before $\Delta<k$ and $e< a$. Two distinct vertices have at most $s-1$ common neighbors. Thus the minimum rows and columns again force unique centers $x,y$. A shortfall in column $x$ would require at least $|B_{\rm min}|/(s-1)$ extra units, where $B_{\rm min}$ denotes the minimum columns, since each other column can help at most $s-1$ of them. The same applies after transposition. Consequently the baseline assignments and the universality of $x$ follow exactly as in Section 11. The periphery of $x$ has maximum degree $D$ by the common-neighbor bound and has a vertex of degree at most $q$ by parity. At its center-row cell coverage is at most $hb+e$. This proves the lower bound since increasing $b$ beyond $\lceil k/h\rceil$ cannot improve the expression.
+
+Conversely take a cycle in the first periphery and a $C_4$-free $q$-regular graph on the second, supplied by Section 4 with one group since $qF$ is even. Join one universal center to each. Put $a=k-b$ in every peripheral row at $x$, $b$ in every peripheral column at $y$, and $\max(0,k-hb)$ at the center intersection. Here $h\ge3$, so $3a\ge k$ for every indicated $b$. The other mixed cells receive $hb+\max(0,k-hb)$, peripheral pairs receive $k$, and center coverage grows with $n$. This proves the formula. The inner minimum can be evaluated at the floor and ceiling of $k/h$ when $\Delta<h$ by piecewise linearity, discarding zero. For $\Delta\ge h$ the outer minimum is $k$.
+
+
+\sect{Sidon sets and grouped graphs}
+In the one-unit construction, only the periphery with $d-1$ centers needs degrees growing with $k$ for fixed $r,s$. We use the integer Sidon sequence of Erd\H os and Tur\'an \cite{et} with an additional residue coordinate. For earlier applications of Sidon sum graphs to four-cycle problems see \cite{sumgraph}.
+\begin{lemma}
+Let $h,p\ge1$ and $L\ge 32h^3(p+h)^2$. On $L$ vertices there is a simple $C_4$-free graph with $h$ groups differing in size by at most one, in which every vertex has at least $p$ neighbors in each group and degree at most $h(p+h)$. Conversely every such graph, even without the group balance or degree upper bound, satisfies
+\[
+ L\ge 1+hp(hp-1).
+\]
+\end{lemma}
+\begin{proof}
+Put $u=h(p+h)$, choose an odd prime $u<P<2u$ by Bertrand's postulate, and put $M=h\lceil L/h\rceil$. For $0\le i<u$ set
+\[
+ a_i=2Pi+(i^2\bmod P),\qquad b_i=2h a_i+(i\bmod h).
+\]
+Equality of two pair sums of the $a_i$ forces equality of the index sums by division by $2P$. Modulo $P$ the sums of squares also agree. Since $P$ is odd, the products agree modulo $P$, and the two unordered index pairs coincide as roots of the same monic quadratic, with multiplicities. Division by $2h$ transfers pair-sum uniqueness to the $b_i$. Indeed $a_i\le 2P(P-1)+P-1$, so $b_i<4hP^2$. Thus every pair sum is less than $8hP^2<32hu^2\le M$. Thus the same uniqueness holds modulo $M$, including repeated summands.
+
+Join distinct residues $x,y$ of $\mathbb Z/M\mathbb Z$ when $x+y$ belongs to $\{b_i\}$. Two distinct vertices $x,x'$ cannot have distinct common neighbors $y,y'$: the identity
+\[
+ (x+y)+(x'+y')=(x+y')+(x'+y)
+\]
+would force $x=x'$ or $y=y'$. Group vertices modulo $h$. For fixed $x$, the candidates $b_i-x$ occur exactly $p+h$ times in each group since $h\mid M$. Omitting loops costs at most one neighbor, and deleting the residues $L,\ldots,M-1$ from distinct groups costs at most $h-1$ further neighbors. Taking the retained vertices to be $0,\ldots,L-1$ gives the required balance. This proves existence.
+
+Conversely the minimum degree is at least $hp$. Every pair has at most one common neighbor, so $L\binom{hp}{2}\le\binom L2$. This proves the lower bound.
+\end{proof}
+
+\begin{lemma}[An explicit construction for even group size]
+Let $h,g\ge1$, $d=hg$, $2h\mid N$ and $N\ge256d^3$. There is a simple $C_4$-free graph of order $N$ with $h$ equal groups in which each vertex has precisely $g$ neighbors in each group.
+\end{lemma}
+\begin{proof}
+Use the preceding sequence with residue parameter $2h$ and a prime $2d<P<4d$. Retain only $b_{2i+1}$ for $0\le i<d$. All relevant pair sums are below $16hP^2<256d^3\le N$, so the same proof excludes four-cycles modulo $N$. The labels have odd residues $2i+1$ modulo $2h$. Hence $b_{2i+1}-x$ never equals $x$ modulo $N$.
+
+Give $x$ color $\lfloor x/2\rfloor\bmod h$. Writing $x=2a+\epsilon$, the mate has residue $2(i-a)+1-\epsilon$ modulo $2h$, hence color $i-a\bmod h$. Each color appears exactly $g$ times. The classes have size $N/h$ since $2h\mid N$.
+\end{proof}
+
+For Section 5 this proves sufficiency whenever $N/h$ is even, including every admissible order for odd $g$. For even $g$ and odd $N/h$, the switching proof of Section 4 still applies. The explicit version uses no switches.
+
+\sect{A uniform sufficient threshold}
+\begin{theorem}
+For $r\ge3$ put $Q_*=4s,\ H_*=100Q_*^4$. All formulas in Sections 1 and 9--12 hold for $m\ge n$ if
+\[
+ n\ge\max\{L(k),100Q_*^3H_*,d+32d^3(k+d)^2,d+4sk\}.
+\]
+For $r=2$ the sufficient condition is $n\ge\max\{L(k),100(4s)^6\}$.
+\end{theorem}
+\begin{proof}
+
+By Lemma 1 the minimum lines have size at least $n/2$. In Lemma 2 the error for at most $2d+1$ test vertices is at most $1/8$ by the definition of $L(k)$. This rules out $2d+1$ heavy vertices and gives a strict inequality when there are between $d+1$ and $2d$ of them. We check the remaining estimates explicitly because $k$ is allowed to vary.
+
+\textbf{One center.}
+When $r=2$, exclude row $y$ and column $x$ as in Section 8. Call a remaining row bad if its entry in column $x$ falls short of $a$, or of $k$ when the row is not adjacent to $y$. Define bad columns symmetrically. For each bad row the minimum columns require at least $|B_{\min}|/(s-1)$ units in that row outside column $x$, since every other column shares at most $s-1$ neighbors with $x$. The transposed statement holds as well. If there are $u,v$ bad rows and columns, all these charges lie off both center lines and have multiplicity at most two. The good lines already supply their baselines at distinct center-line cells. Therefore
+\[
+ W\ge a(n-1)+b(m-1)-au-bv+(u+v)n/(4s).
+\]
+As $n\ge16sk$, any bad line forces $W\ge kn$, impossible. This justifies the shortfall arguments without an asymptotic remainder. For $r=2$ the only switches needed are for a regular graph of degree at most $s-1$ on $m-1$ vertices. The reduced threshold suffices for these switches, center sums, cycles and matchings, so the remaining construction checks concern $r\ge3$.
+
+\textbf{Grouped graphs.} For $r\ge3$ use Lemma 5 with $h=d,p=k-1$ in the periphery with $d-1$ centers. Its degree bound is immaterial because a forbidden biclique must use at least two peripheral vertices on each side. For every other switched grouped graph the maximum degree is at most $Q_*$. Indeed in Sections 9--10 the degree parameter $p=k-1$ is used for a switched graph only when $dp\le D$. Section 5 uses $g\le d$, and in the critical case of Section 6 the regular degree is $D$.
+
+Each full group has at least $H_*$ vertices and at least $k$ vertices by $n-d\ge4sk$ and the constant term in the threshold. In each group the at most $Q_*^2$ exceptional endpoints can therefore be chosen disjointly. Internal classes have at least $H_*/2$ edges, and between-group classes at least $H_*$. Both exceed the bound of Lemma 3. In the optional odd block of Section 7 take group size $H_*$. The greedy choice excludes at most $Q_*(1+Q_*+Q_*^2)<H_*$ vertices at any step. The block consumes at most $Q_*H_*+1$ vertices.
+
+\textbf{Circular graphs.}
+For the circular construction put $v=q-d$. Strict slack gives $vt>d$, so $v\ge1$ and
+\[
+ v-d/t\ge 1/(d+1).
+\]
+Indeed, for $t\le d+1$ use integrality of $vt-d$, and otherwise use $v\ge1$. Hence $\eta\ge1/(4dq(d+1))$. Use $16dq(d+1)\le16Q_*^3$ arcs regardless of demand. The remaining order $L_0$ after removal of the optional odd block is at least $n-d-Q_*H_*-1\ge32Q_*^3H_*$. The circular label sums are at least $L_0(t+1)/q\ge k$ because $L_0\ge2q$ and $k=2t+1$. 
+
+In detail, the number $J_0=16dq(d+1)$ of arcs is even. Every nonempty class, including those from the antipodal matching, has at least $\lfloor L_0/J_0\rfloor\ge H_*$ edges, since the half-circle boundary is an arc boundary. The perturbation is at most $1/J_0+1/(2L_0)<\eta$, and $L_0>2q$ ensures distinct rounded offsets. This verifies all construction requirements. In particular the formulas apply uniformly for $k=o(\sqrt n)$ if $r\ge3$, and for $k=o(n)$ if $r=2$.
+\end{proof}
+\sect{A matching obstruction for the extremal problem}
+For fixed $3\le r\le s$ define $N_*(k)$ as the least integer such that the formulas for equal and unequal orders hold for every $m\ge n\ge N_*(k)$. We prove a lower bound for the extremal problem itself. No particular shape of a minimizing construction is assumed.
+
+\begin{theorem}
+Let $d=r-1\ge2$, $m=n+2$, $n\ge L(k)$ and $k\ge16d+1$. If
+\[
+ M(n,n+2)\le k(n-d)+3,
+\]
+then
+\[
+ n\ \ge\ \frac{(k-1)^2}{128(d+1)(s-1)}.
+\]
+Consequently $N_*(k)=\Theta_{r,s}(k^2)$.
+\end{theorem}
+\begin{proof}
+Choose a witnessing matrix. Its weight is below $kn$. Write $B_0=B_{\min}$, $C=V(G)\setminus A$, $E=V(H)\setminus B_0$ and use $\alpha,\beta,\lambda$ from Section 3. By Lemma 1 and the weighted bound,
+\[
+ W\ge a(n-d)+b(m-d)=k(n-d)+2b.
+\]
+Thus $b=1$, $a=k-1$, and the slack $e=W-k(n-d)-2$ is at most one. Every minimum column places its sole unit at a row adjacent to all of $A$. Fix one such row $y\in C$, so $\beta_y=1$.
+
+\textbf{Controlling the whole row.}
+Put $P_\alpha=\sum_{j\in E}(2\alpha_j-1)_+$ and define $P_\beta$ analogously. The weighted argument actually gives the identity
+\[
+\begin{aligned}
+ e={}&a(d-P_\beta)+b(d-P_\alpha)\\
+ &+\sum_{i\in C}\lambda(\beta_i)\left(\sum_{j\in E}\alpha_j f_{ij}-a\right)
+ +\sum_{j\in E}\lambda(\alpha_j)\left(\sum_{i\in C}\beta_i f_{ij}-b\right)\\
+ &+\sum_{i\in C,j\in E}
+ [1-\alpha_j\lambda(\beta_i)-\beta_i\lambda(\alpha_j)]f_{ij}.
+\end{aligned}
+\]
+All terms are nonnegative by Sections 2--3. Thus $P_\alpha\ge d-1$. For each $j\in E$ the column term together with the single cell $(y,j)$ in the last sum gives
+\[
+ 1\ge e\ge \lambda(\alpha_j)(f_{yj}-1)+(1-\lambda(\alpha_j))f_{yj}
+ = f_{yj}-\lambda(\alpha_j).
+\]
+Hence $f_{yj}\le2$ throughout the row, including $B_0$.
+
+\textbf{Finding a common neighborhood.}
+Let $T=\{j\in E:\alpha_j>1/2\}$ and $t=|T|$. By Lemma 2's counting argument $t\le2d$ and $\sum_T\alpha_j\le d+1/8$. Since $d-1\le P_\alpha=2\sum_T\alpha_j-t$, this gives $d-1\le t\le d+1$. Take the $d-1$ vertices $X$ of largest proportions in $T$. Their total missing proportion is at most
+\[
+ \sum_{j\in X}(1-\alpha_j)\le
+ \frac{d-1}{t}\frac{t-d+1}{2}\le\frac{d-1}{d+1}.
+\]
+Thus the set $S\subseteq B_0$ adjacent to every vertex of $X$ has size at least $2|B_0|/(d+1)\ge n/(d+1)$.
+
+\textbf{Forcing a forbidden biclique.}
+At $(y,j)$ for every $j\in S$ the entire column supplies at most one, so open horizontal neighbors supply at least $k-1$. Each supplies at most two. After excluding $X$ there are at least
+$(k-1)/2-(d-1)\ge(k-1)/4$ neighbors in $V(H)\setminus X$.
+Two distinct vertices outside $X$ have at most $s-1$ common neighbors in $S$, since adjoining $X$ gives $r$ vertices. Counting pairs,
+\[
+ \frac{n}{d+1}\frac{(k-1)^2}{64}
+ \le \sum_{j\in S}\binom{|N_H(j)\setminus X|}{2}
+ \le(s-1)\binom{n+2}{2}\le2(s-1)n^2.
+\]
+This proves the asserted necessary inequality.
+
+For large $k$ choose $n=\lfloor (k-1)^2/[256(d+1)(s-1)]\rfloor$. Then $n\ge L(k)$ but the displayed pair count is impossible. The eventual upper bound of Section 9 would give $M(n,n+2)\le k(n-d)+3$, so its uniform onset exceeds this $n$. Section 14 gives the matching upper order.
+\end{proof}
+
+\textbf{Why the two-order gap matters.} At gap two the weight budget forces the minimum column sum to be one. That turns each minimum column into an individual incidence, so an entire row can be controlled from a single unit of slack. At gap zero the same inequality carries no information about the relative sizes of the two minima.
+
+\textbf{Limits.} This lower bound uses unequal orders and $r\ge3$. It does not determine the onset for equal orders alone, the optimal leading constant, or a matching lower bound when $r=2$.
+
+\clearpage
+\appendix
+\sect{Formal verification and scope}
+The companion archive uses Lean 4.24.0 and mathlib v4.24.0. The finite vertex sets are lists without repetitions. For the extremal statements the list is $0,\ldots,n-1$. The predicate \texttt{IsMinimum} combines a universal lower bound with an attaining pair of graphs and a weight matrix. All names below are relative to \texttt{AMIG.Graph}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.37\linewidth}p{.57\linewidth}@{}}
+\toprule
+Lean declaration & Scope\\ \midrule
+\texttt{completeThree}, \texttt{leastThree} & All $m\ge n$ for $r=s=3$ above the formal cutoff, every $k\ge2$, and two-sided bounds for the least onset for large $k$.\\[3pt]
+\texttt{balancedLower}, \texttt{periodIff} & Necessary correction in Section 5 for all $d\ge1$ and the equivalence of (2) with $P\mid N$.\\[3pt]
+\texttt{balancedRectLower}, \texttt{balancedSaturation} & Balanced forbidden bicliques, unequal orders, including the cutoff $\Delta\ge kd-1$.\\[3pt]
+\texttt{Paired.blockSupply}, \texttt{blockAttain}, \texttt{oddGcdCriterion} & The neighbor lower bounds and total degree cap of Lemma 6, the attaining matrix for $2h\mid N$, and the equivalence for odd $\gcd(d,t)$.\\[3pt]
+\texttt{leastRect}, \texttt{leastAll} & Quadratic onset for large $k$ with $s>d(d-1)$ for unequal orders, and $s>d(d+2)$ when equal orders are included.\\[3pt]
+\texttt{quadratic}, \texttt{onsetLower} & The obstruction from orders $n,n+2$ with a conservative formal cutoff.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The formal thresholds use \texttt{threshold}, \texttt{cutOff} and related functions and may exceed the paper's sufficient bounds. The uniform statement for all $r,s$ relies on the mathematical proofs above. In particular the general switch, the circular construction, the full one-center classification and the remaining parity cases are outside the certified scope. The archive includes a verification script and a record of axiom dependencies.
+\begingroup\small
+\begin{thebibliography}{8}
+\bibitem{et} P. Erd\H os and P. Tur\'an. On a problem of Sidon in additive number theory, and on some related problems. J. London Math. Soc. \textbf{16} (1941), 212--215.
+\bibitem{bhk} B. Bre\v{s}ar, M. A. Henning and S. Klav\v{z}ar.
+\href{https://doi.org/10.11650/twjm/1500557305}{On integer domination in graphs and Vizing-like problems}.
+Taiwanese J. Math. \textbf{10} (2006), 1317--1328.
+\bibitem{cmh} K. Choudhary, S. Margulies and I. V. Hicks.
+\href{https://doi.org/10.1016/j.disc.2015.01.032}{Integer domination of Cartesian product graphs}.
+Discrete Math. \textbf{338} (2015), 1239--1242.
+\bibitem{coupon} B. Chen, J. H. Kim, M. Tait and J. Verstraete. On coupon colorings of graphs. \href{https://arxiv.org/abs/1404.6278}{arXiv:1404.6278} (2014).
+\bibitem{balance} M. G. Almeida, T. Singh, S. Gupta and R. Pawar. Neighborhood balanced $k$-coloring of graphs. \href{https://arxiv.org/abs/2509.06003}{arXiv:2509.06003} (2025).
+\bibitem{switch} K. L. Collins, J. Hook, C. McBee and A. N. Trenk. Color $2$-switches and neighborhood $\lambda$-balanced graphs with $k$ colors. \href{https://arxiv.org/abs/2603.05705}{arXiv:2603.05705} (2026).
+\bibitem{sumgraph} D. F. Daza, C. A. Trujillo and F. A. Benavides. Sidon sets and $C_4$-saturated graphs. \href{https://arxiv.org/abs/1810.05262}{arXiv:1810.05262} (2018).
+\bibitem{kurz} J. Kurz. Integer domination in Cartesian products of graphs. \href{https://hexagonmath.org/2612.06760v2}{Hexagon 2612.06760v2} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

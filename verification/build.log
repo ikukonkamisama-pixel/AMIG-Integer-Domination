@@ -1,0 +1,89 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+AMIG_quadratic
+'AMIG.compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.rowCap' depends on axioms: [propext, Quot.sound]
+'AMIG.commonSize' depends on axioms: [propext, Quot.sound]
+'AMIG.pairBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.weightedObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.Graph.compressGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.Graph.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.Graph.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.Graph.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.Graph.sharpSaturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.Graph.equalWheel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.Graph.generalUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.Graph.smallDemand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.Graph.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.Graph.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.Graph.onsetLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.Graph.ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.Graph.exactLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.Graph.oddDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.Graph.unequalDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.Graph.oddOrderC4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.Graph.earlySaturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sidon
+'AMIG.Graph.groupDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prime
+Groups
+'AMIG.Graph.groupedExistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bound
+'AMIG.Graph.groupedNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Least
+'AMIG.Graph.leastGroupStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Join
+Arms
+Bridge
+'AMIG.Graph.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.Graph.beginsUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exact
+'AMIG.Graph.differentOrders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.Graph.equalOddThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Uniform
+'AMIG.Graph.leastRect' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllOrders
+'AMIG.Graph.equalWide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.Graph.leastAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+Three
+'AMIG.Graph.coneFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.Graph.boardDom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.Graph.boardCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.Graph.leastOddThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Circuit
+Balanced
+Hand
+Force
+'AMIG.Graph.forceFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+EqualThree
+'AMIG.Graph.fullEqualThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+CompleteThree
+'AMIG.Graph.weightedEven' depends on axioms: [propext, Quot.sound]
+'AMIG.Graph.tileDom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.Graph.rectThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.Graph.completeThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.Graph.leastThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Arithmetic
+'AMIG.Graph.outerArithmetic' depends on axioms: [propext, Quot.sound]
+General
+'AMIG.Graph.forceArithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Period
+'AMIG.Graph.periodIff' depends on axioms: [propext, Quot.sound]
+SharpLower
+'AMIG.Graph.balancedLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.Graph.balancedRectLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.Graph.balancedSaturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paired
+OddLabels
+'AMIG.Graph.Paired.make' depends on axioms: [propext, Classical.choice, Quot.sound]
+Attain
+'AMIG.Graph.balancedAttain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coprime
+'AMIG.Graph.coprimeCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Blocks
+'AMIG.Graph.Paired.blockSupply' depends on axioms: [propext, Classical.choice, Quot.sound]
+Panels
+BlockResult
+'AMIG.Graph.blockAttain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMIG.Graph.oddGcdCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
