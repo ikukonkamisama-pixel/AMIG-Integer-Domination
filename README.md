@@ -49,3 +49,11 @@ pdflatex -halt-on-error AMIG_Domination.tex
 ## Citation and reuse
 
 Cite the manuscript title, the AMIG project, the repository URL and the exact commit or release used. No open-source license has been selected. The linked publications and software dependencies retain their own terms.
+
+## License
+
+- Lean 4 formalization and software: Apache License 2.0.
+- Research manuscript and LaTeX source: CC BY 4.0.
+
+The manuscript is excluded from the root Apache 2.0 license.
+Third-party materials retain their original licenses.
